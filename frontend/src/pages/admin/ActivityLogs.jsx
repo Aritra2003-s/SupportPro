@@ -1,1 +1,1 @@
-export { default } from '@/features/admin/logs/ActivityLogsPage';
+export { default } from '@/features/admin/logs/ActivityLogsPage.jsx';
