@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Centralized SupportPro Design Tokens (Light Mode) */
+    --sp-bg-main: #f8fafc;
+    --sp-bg-section: #f1f5f9;
+    --sp-bg-card: #ffffff;
+    --sp-bg-elevated: #f8fafc;
+    --sp-primary: #7c3aed;
+    --sp-primary-hover: #6d28d9;
+    --sp-accent-cyan: #0891b2;
+    --sp-text-main: #0f172a;
+    --sp-text-secondary: #475569;
+    --sp-text-muted: #64748b;
+    --sp-border: #e2e8f0;
+    --sp-success: #10b981;
+    --sp-warning: #f59e0b;
+    --sp-danger: #f43f5e;
+    --sp-info: #0284c7;
+
+    /* Shadcn / Tailwind Semantic Mapping */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 32% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 214 32% 94%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 214 32% 94%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 350 89% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 262 83% 58%;
+    --radius: 0.625rem;
+    --chart-1: 262 83% 58%;
+    --chart-2: 188 86% 42%;
+    --chart-3: 160 84% 39%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 350 89% 60%;
+  }
+
+  .dark {
+    /* Centralized SupportPro Design Tokens (Midnight Navy Dark AI SaaS - Default) */
+    --sp-bg-main: #080d1b;
+    --sp-bg-section: #0d1425;
+    --sp-bg-card: #121c30;
+    --sp-bg-elevated: #19253b;
+    --sp-primary: #8b5cf6;
+    --sp-primary-hover: #7c3aed;
+    --sp-accent-cyan: #22d3ee;
+    --sp-text-main: #f8fafc;
+    --sp-text-secondary: #a1aec3;
+    --sp-text-muted: #718096;
+    --sp-border: #26344d;
+    --sp-success: #34d399;
+    --sp-warning: #fbbf24;
+    --sp-danger: #fb7185;
+    --sp-info: #38bdf8;
+
+    /* Shadcn / Tailwind Semantic Mapping */
+    --background: 224 54% 7%;
+    --foreground: 210 40% 98%;
+    --card: 220 45% 13%;
+    --card-foreground: 210 40% 98%;
+    --popover: 219 41% 16%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 258 90% 66%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 219 41% 16%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 223 48% 10%;
+    --muted-foreground: 217 22% 70%;
+    --accent: 219 41% 16%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 351 95% 71%;
+    --destructive-foreground: 224 54% 7%;
+    --border: 219 34% 23%;
+    --input: 219 34% 23%;
+    --ring: 258 90% 66%;
+    --chart-1: 258 90% 66%;
+    --chart-2: 188 86% 53%;
+    --chart-3: 158 64% 52%;
+    --chart-4: 43 96% 56%;
+    --chart-5: 351 95% 71%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background-color: var(--sp-bg-main);
+    color: var(--sp-text-main);
+    @apply antialiased selection:bg-primary/25 selection:text-foreground;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--sp-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .sp-surface {
+    background-color: var(--sp-bg-main);
+    color: var(--sp-text-main);
+  }
+
+  .sp-section {
+    background-color: var(--sp-bg-section);
+  }
+
+  .sp-card {
+    background-color: var(--sp-bg-card);
+    border: 1px solid var(--sp-border);
+    border-radius: 0.75rem;
+  }
+
+  .sp-card-elevated {
+    background-color: var(--sp-bg-elevated);
+    border: 1px solid var(--sp-border);
+    border-radius: 0.75rem;
+  }
+
+  .sp-gradient-text {
+    background: linear-gradient(135deg, #8b5cf6 0%, #22d3ee 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Consistent Typography System */
+  .sp-page-heading {
+    @apply text-2xl font-bold tracking-tight text-foreground sm:text-3xl;
+  }
+
+  .sp-section-heading {
+    @apply text-xl font-bold tracking-tight text-foreground sm:text-2xl;
+  }
+
+  .sp-card-heading {
+    @apply text-base font-semibold tracking-tight text-foreground;
+  }
+
+  .sp-body {
+    @apply text-sm leading-relaxed text-[var(--sp-text-secondary)];
+  }
+
+  .sp-label {
+    @apply text-xs font-medium uppercase tracking-wider text-muted-foreground;
+  }
+
+  .sp-meta {
+    @apply text-xs text-[var(--sp-text-muted)];
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sp-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sp-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
