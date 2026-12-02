@@ -1,262 +1,284 @@
-<<<<<<< HEAD
-# SupportPro — Enterprise AI-Powered Support Ticket Management System
+# 🚀 SupportPro – AI-Powered Customer Support Management Platform
 
-SupportPro is a full-stack MERN enterprise customer support and ticketing platform featuring role-based portals (Admin, Support Agent, and Customer), real-time Socket.IO messaging, configurable SLA & workflow automation, OpenAI-powered ticket triage and assistance, advanced 8-dimension analytics with CSV/PDF reporting, HMAC-signed webhooks with retries, scoped API keys, and interactive Swagger/OpenAPI documentation.
+### Smarter Support. Happier Customers.
 
----
+**SupportPro** is a full-stack, AI-powered customer support and ticket management platform built using the MERN stack. It helps businesses streamline customer support operations through centralized ticket management, role-based dashboards, real-time communication, automated workflows, SLA monitoring, and AI-assisted support.
 
-## Table of Contents
-
-- [Core Features](#core-features)
-- [Role-Based Portals](#role-based-portals)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Backend Setup](#backend-setup)
-  - [Frontend Setup](#frontend-setup)
-  - [Docker Deployment](#docker-deployment)
-- [Default Accounts (After Seeding)](#default-accounts-after-seeding)
-- [API Documentation & Integrations](#api-documentation--integrations)
-- [Testing & Build](#testing--build)
+The platform provides dedicated workspaces for **Administrators, Support Agents, and Customers**, enabling teams to manage support requests efficiently, improve response times, and deliver a better customer experience.
 
 ---
 
-## Core Features
+## ✨ Key Features
 
-### 1. Ticket Management System
-- Full ticket lifecycle (`OPEN` → `IN_PROGRESS` → `RESOLVED` → `CLOSED`, plus `REOPENED` and `ESCALATED`).
-- **Table & Kanban Views**, multi-field search (Ticket ID, subject, category, customer name/email), filtering, sorting, and server-side pagination.
-- **Bulk Operations**: Bulk agent assignment and bulk status updates.
-- **Ticket Conversations & Activity Timeline**: Public customer/agent replies, private internal agent notes (never exposed to customers), file attachments via Multer/Cloudinary, and full audit history (`ActivityLog`).
+### 1. 🎫 Advanced Ticket Management
+- Create, update, assign, resolve, close, and reopen support tickets.
+- Unique ticket ID generation.
+- Multiple ticket priorities: Low, Medium, High, and Urgent.
+- Ticket statuses: Open, In Progress, Resolved, Closed, Reopened, and Escalated.
+- Table and Kanban ticket views.
+- Search, filtering, sorting, and server-side pagination.
+- Bulk ticket assignment and status updates.
+- Complete ticket activity timeline.
+- Public replies and private internal notes.
+- File attachments and ticket history.
 
-### 2. Customer & Agent Management
-- **Customer Management**: Server-side paginated customer directory, duplicate email validation, block/unblock controls, customer ticket statistics via MongoDB aggregation, and detailed customer activity profiles.
-- **Agent Management**: Agent directory, availability status (`available`, `busy`, `offline`), workload & capacity tracking, performance metrics, and optional **round-robin / capacity-aware auto-assignment** considering active status and category skills.
+### 2. 👥 Role-Based Access Control
 
-### 3. Workflow & SLA Management
-- Backend-enforced status transition state machine preventing invalid transitions.
-- Configurable **SLA Policies** (`SlaPolicy`) by priority (`URGENT`, `HIGH`, `MEDIUM`, `LOW`) for first response and resolution deadlines, plus business hours and escalation rules.
-- Automated `node-cron` SLA checker (`src/jobs/slaChecker.js`) that detects overdue/breached tickets and notifies assigned agents and administrators.
-- Configurable **Workflow Rules** (`WorkflowRule`) with execution logs.
+SupportPro includes three independent role-based portals.
 
-### 4. Real-Time Communication (Socket.IO)
-- JWT-authenticated Socket.IO connections with room-level authorization (customers cannot join other customers' ticket rooms).
-- Real-time events: `ticket:created`, `ticket:updated`, `ticket:assigned`, `ticket:statusChanged`, `message:new`, `notification:new`, `notification:read`, `agent:online`, and `agent:offline`.
-- Persistent MongoDB notifications with live unread counters.
+**Admin Portal**
+- Monitor overall support operations.
+- Manage customers and support agents.
+- Assign and manage tickets.
+- Configure SLA policies and workflow rules.
+- Monitor agent performance.
+- Access analytics and business reports.
+- Manage knowledge base articles.
+- Review audit logs and system activities.
+- Manage integrations and API keys.
 
-### 5. AI-Powered Support Assistant (OpenAI)
-- **Automatic Ticket Triage**: Structured classification, priority prediction, sentiment analysis, ticket summarization, and suggested next action (`POST /api/v1/ai/analyze-ticket`) validated with Joi schemas.
-- **Agent Assist**: Editable AI reply suggestions (`POST /api/v1/ai/suggest-reply`) and duplicate ticket detection (`POST /api/v1/ai/duplicates`) with human-in-the-loop approval before applying changes.
-- **Customer Support Chatbot**: Self-service conversational assistant (`/dashboard/ai-assistant`).
-- **AI Insights & Governance**: Admin AI Insights Dashboard (`/admin/ai-assistant`), daily per-user usage limits (`AI_DAILY_LIMIT`), route rate limiting (`aiLimiter`), and MongoDB `aiLogs` auditing. Credentials remain strictly server-side.
+**Agent Workspace**
+- View assigned tickets and workloads.
+- Manage ticket status and priorities.
+- Communicate with customers in real time.
+- Add internal notes and public replies.
+- Access AI-powered reply suggestions.
+- Search knowledge base articles.
+- Monitor personal performance and activity.
 
-### 6. Analytics, Reports & API Integrations
-- **8-Dimension Analytics** (`GET /api/v1/analytics/advanced`): Total ticket metrics, daily trends, resolution & first-response time by priority, agent leaderboard, Customer Satisfaction (CSAT) distribution, priority breakdown, SLA compliance, and overdue ticket tracking.
-- **Reports & Export**: Daily, Weekly, Monthly, Agent Performance, Customer, and Ticket reports (`GET /api/v1/reports/:type`) with rate-limited **CSV** and **PDF** (`pdfkit`) exports (`GET /api/v1/reports/:type/export?format=csv|pdf`).
-- **Webhooks & Security**: Outgoing webhooks for `ticket.created`, `ticket.updated`, `ticket.assigned`, `ticket.resolved`, `ticket.closed`, and `comment.added` with HMAC-SHA256 signing (`X-SupportPro-Signature`), exponential-backoff retries, delivery logs, manual retry, and signature verification (`POST /api/v1/webhooks/verify-signature`).
-- **API Key Authentication**: Scoped `X-API-Key` authentication (`sp_live_...` keys stored as SHA-256 hashes) managed from the Admin Panel (`/admin/webhooks`).
-- **Swagger / OpenAPI 3.0**: Interactive API documentation served at `/api-docs` and raw spec at `/api-docs.json`.
+**Customer Portal**
+- Register and manage customer accounts.
+- Create new support tickets.
+- Track ticket status in real time.
+- Communicate with support agents.
+- View ticket history.
+- Access the knowledge base.
+- Use the AI support assistant.
+- Receive notifications and submit feedback.
+
+### 3. ⚡ Real-Time Communication
+- Real-time updates using Socket.IO.
+- Live ticket creation and assignment notifications.
+- Real-time ticket status updates.
+- Instant customer-agent messaging.
+- Persistent notifications with unread counters.
+- Agent online/offline presence.
+- Authorized ticket-based communication rooms.
+
+### 4. 🤖 AI-Powered Support Assistant
+- Automatic ticket classification.
+- AI-based priority suggestions.
+- Customer sentiment analysis.
+- Ticket summarization.
+- Suggested customer replies.
+- Duplicate ticket detection.
+- AI-powered customer support chatbot.
+- AI insights for administrators.
+- Human approval before applying AI-generated suggestions.
+
+### 5. ⏱️ SLA & Workflow Automation
+- Configurable SLA policies.
+- First-response and resolution deadlines.
+- Business-hours configuration.
+- Automatic overdue ticket detection.
+- SLA breach notifications.
+- Ticket escalation management.
+- Configurable workflow automation rules.
+- Scheduled SLA monitoring using node-cron.
+
+### 6. 📊 Analytics & Reporting
+- Overall ticket statistics.
+- Daily ticket trends.
+- Resolution and first-response time analysis.
+- Agent performance leaderboard.
+- Customer satisfaction (CSAT) distribution.
+- Priority-wise ticket breakdown.
+- SLA compliance monitoring.
+- Overdue ticket tracking.
+- CSV and PDF report exports.
+
+### 7. 🔐 Security & Integrations
+- JWT-based authentication.
+- Password hashing with bcryptjs.
+- Role-based authorization.
+- API key authentication.
+- Rate limiting and security middleware.
+- Input validation using Joi.
+- HMAC-SHA256 signed webhooks.
+- Webhook delivery logs and retry mechanism.
+- Swagger / OpenAPI 3.0 API documentation.
 
 ---
 
-## Role-Based Portals & Architecture
+## 🛠️ Technology Stack
 
-All three panels are separate, role-locked frontend experiences sharing one authentication system, Express/Socket.IO backend, business logic layer, and MongoDB database:
+### Frontend
+| Technology | Purpose |
+|---|---|
+| React 19 | Frontend UI development |
+| Vite 8 | Development server and build tool |
+| Tailwind CSS | Styling and responsive layouts |
+| Radix UI | Accessible UI primitives |
+| Redux Toolkit | Global state management |
+| React Router 7 | Client-side routing |
+| React Hook Form | Form management |
+| Zod | Frontend schema validation |
+| Recharts | Analytics and data visualization |
+| Socket.IO Client | Real-time communication |
+| Axios | HTTP requests and API integration |
+| Lucide React | Icons |
+
+### Backend
+| Technology | Purpose |
+|---|---|
+| Node.js | JavaScript runtime |
+| Express 5 | REST API development |
+| MongoDB | NoSQL database |
+| Mongoose 9 | MongoDB object modeling |
+| Socket.IO 4 | Real-time communication |
+| JWT | Authentication and authorization |
+| bcryptjs | Password hashing |
+| Joi | Backend request validation |
+| Helmet | HTTP security headers |
+| CORS | Cross-origin resource sharing |
+| express-rate-limit | API rate limiting |
+| express-mongo-sanitize | NoSQL injection protection |
+| HPP | HTTP parameter pollution protection |
+| node-cron | Scheduled background jobs |
+| Nodemailer | Email notifications |
+| Multer | File upload handling |
+| Cloudinary | Cloud file storage |
+| OpenAI SDK | AI-powered support features |
+| PDFKit | PDF report generation |
+| Swagger UI Express | API documentation |
+
+### Development & Deployment
+- Git and GitHub – Version control
+- Docker – Containerization
+- Docker Compose – Multi-container deployment
+- Postman – API testing
+- Swagger / OpenAPI – API documentation
+
+---
+
+## 🏗️ System Architecture
+
+SupportPro follows a role-based architecture with a shared backend and centralized MongoDB database.
 
 ```text
-Authentication System (Login • Register • JWT • Role-based Redirect)
-  ├── ADMIN    ──▶ /admin/*  (Admin Dashboard — 14 pages)
-  ├── AGENT    ──▶ /agent/*  (Agent Workspace — 11 pages)
-  └── CUSTOMER ──▶ /user/*   (Customer Portal — 9 pages)
-        │
-        ▼
-Shared Backend (Node.js + Express.js)
-  Authentication • Authorization • REST APIs • Socket.IO • AI Services • SLA/Workflows
-        │
-        ▼
-MongoDB Database
-  Users • Tickets • Messages • Notifications • Workflows • Audit Logs
+                    SUPPORTPRO PLATFORM
+                            |
+                     Authentication
+                            |
+              Role-Based Access Control
+                            |
+          +-----------------+-----------------+
+          |                 |                 |
+       ADMIN              AGENT           CUSTOMER
+          |                 |                 |
+     Admin Panel       Agent Workspace    Customer Portal
+          |                 |                 |
+          +-----------------+-----------------+
+                            |
+                    REST API / Socket.IO
+                            |
+                    Node.js + Express
+                            |
+          +-----------------+-----------------+
+          |                 |                 |
+      Controllers        Services         Middleware
+          |                 |                 |
+          +-----------------+-----------------+
+                            |
+                    MongoDB + Mongoose
+                            |
+          +-----------------+-----------------+
+          |                 |                 |
+       Tickets           Users          Notifications
+          |                 |                 |
+       Messages         Audit Logs       Workflows
 ```
 
-| Portal | Base Route | Role | Key Capabilities |
-|---|---|---|---|
-| **Admin Portal** | `/admin/*` | `ADMIN` | Admin dashboard, all tickets, customers, agents, workflows, SLA management, analytics & CSV/PDF reports, AI insights, knowledge base, notifications, integrations & API keys, activity logs, security & permissions, system settings |
-| **Agent Workspace** | `/agent/*` | `AGENT` | Agent dashboard, assigned & authorized tickets, conversations, customers, knowledge base, AI assistant, notifications, personal performance & reports, profile & settings |
-| **Customer Portal** | `/user/*` | `CUSTOMER` | Customer dashboard (`/user/dashboard`), my tickets, create ticket, ticket history, knowledge base, AI support assistant, notifications, my profile & account settings |
-
 ---
 
-## Tech Stack
-
-- **Frontend:** React 19, Vite 8, Tailwind CSS, Radix UI / Shadcn-style components, Redux Toolkit, React Router 7, React Hook Form + Zod, Recharts, Socket.IO Client, Axios, Lucide React
-- **Backend:** Node.js, Express 5, MongoDB & Mongoose 9, Socket.IO 4, JWT (`jsonwebtoken`) & `bcryptjs`, Joi validation, Helmet, CORS, `express-rate-limit`, `express-mongo-sanitize`, `hpp`, `node-cron`, Nodemailer, Multer & Cloudinary, OpenAI SDK, PDFKit, Swagger UI Express
-
----
-
-## Project Structure
+## 📁 Project Structure
 
 ```text
-Customer Support MERN/
+SupportPro/
+│
 ├── backend/
-│   ├── server.js                  # HTTP server, MongoDB connection, Socket.IO & SLA cron bootstrap
-│   ├── app.js                     # Express middleware, Swagger UI (/api-docs), API routes & error handler
-│   ├── Dockerfile
-│   ├── package.json
-│   ├── postman/                   # Postman collection exports
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── jobs/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── seeders/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   └── validators/
+│   │
 │   ├── tests/
-│   │   └── smoke.test.js          # Node test runner smoke tests
-│   └── src/
-│       ├── config/                # db.js, cloudinary.js, openai.js, socket.js, swagger.js
-│       ├── controllers/           # HTTP route handlers
-│       ├── jobs/                  # slaChecker.js scheduled SLA monitor
-│       ├── middleware/            # authenticate (JWT + X-API-Key), authorize (RBAC), rateLimiter, validate, upload, errorHandler
-│       ├── models/                # Mongoose schemas (Ticket, User, Comment, ApiKey, Webhook, WebhookLog, AiLog, SlaPolicy, WorkflowRule, etc.)
-│       ├── routes/                # /api/v1 route modules
-│       ├── seeders/               # seed.js initial data seeder
-│       ├── services/              # Business logic (ticket, ai, analytics, report, webhook, sla, workflow, notification, etc.)
-│       ├── utils/                 # ApiError, ApiResponse, asyncHandler, constants, paginate, tokenUtils
-│       └── validators/            # Joi request schemas
-├── frontend/
+│   ├── postman/
+│   ├── app.js
+│   ├── server.js
 │   ├── Dockerfile
-│   ├── package.json
-│   └── src/
-│       ├── api/                   # Axios instance & domain API clients
-│       ├── app/                   # Redux store
-│       ├── components/            # Common UI, layouts (Admin/Agent/User), Shadcn/Radix primitives
-│       ├── features/              # Shared feature modules (auth, tickets, notifications, profile, etc.)
-│       ├── panels/                # Independent role-based panel modules
-│       │   ├── admin/             # AdminRoutes.jsx & adminNav.js
-│       │   ├── agent/             # AgentRoutes.jsx & agentNav.js
-│       │   └── customer/          # CustomerRoutes.jsx & customerNav.js
-│       ├── hooks/                 # useAuth, useDebounce
-│       ├── providers/             # SocketProvider
-│       ├── routes/                # AppRoutes & ProtectedRoute
-│       └── utils/                 # constants, formatters
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── features/
+│   │   ├── panels/
+│   │   │   ├── admin/
+│   │   │   ├── agent/
+│   │   │   └── customer/
+│   │   ├── hooks/
+│   │   ├── providers/
+│   │   ├── routes/
+│   │   └── utils/
+│   │
+│   ├── Dockerfile
+│   └── package.json
+│
 ├── docker-compose.yml
 └── README.md
 ```
 
 ---
 
-## Getting Started
+## 🚀 Future Enhancements
 
-### Prerequisites
+Potential areas for future development:
 
-- **Node.js** 18+ (Node 20+ recommended)
-- **MongoDB** (local instance or MongoDB Atlas cluster)
+- Advanced AI-powered customer support automation.
+- Multi-language customer support.
+- Advanced SLA prediction and performance insights.
+- Additional third-party CRM integrations.
+- Scalable multi-instance real-time infrastructure.
+- Advanced customer feedback and satisfaction analysis.
+- 
+---
 
-### Backend Setup
+## 👨‍💻 Author
 
-```bash
-cd backend
-cp .env.example .env
-npm install
-```
+**Aritra Sarkar**
 
-Configure `backend/.env` with your environment variables:
-
-| Variable | Description | Default / Example |
-|---|---|---|
-| `NODE_ENV` | Runtime environment | `development` |
-| `PORT` | Backend HTTP port | `5000` |
-| `MONGODB_URI` | MongoDB connection string | `mongodb://localhost:27017/supportpro` |
-| `JWT_ACCESS_SECRET` | Secret for signing access tokens | Required |
-| `JWT_REFRESH_SECRET` | Secret for signing refresh tokens | Required |
-| `JWT_ACCESS_EXPIRES` | Access token TTL | `15m` |
-| `JWT_REFRESH_EXPIRES` | Refresh token TTL | `7d` |
-| `CLIENT_URL` | Frontend origin for CORS & Socket.IO | `http://localhost:5173` |
-| `OPENAI_API_KEY` | OpenAI API key (optional in dev; falls back cleanly if unset) | `sk-...` |
-| `AI_DAILY_LIMIT` | Optional daily AI requests per user | `50` |
-| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name (optional; local disk fallback supported) | `your_cloud_name` |
-| `CLOUDINARY_API_KEY` | Cloudinary API key | `your_api_key` |
-| `CLOUDINARY_API_SECRET` | Cloudinary API secret | `your_api_secret` |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `FROM_EMAIL` | Email notification settings | Optional |
-
-Seed initial data and start the backend:
-
-```bash
-npm run seed
-npm run dev        # Starts Express + Socket.IO on http://localhost:5000
-```
-
-### Frontend Setup
-
-```bash
-cd frontend
-cp .env.example .env
-npm install
-npm run dev        # Starts Vite dev server on http://localhost:5173
-```
-
-`frontend/.env` variables:
-
-```env
-VITE_API_URL=http://localhost:5000/api/v1
-VITE_SOCKET_URL=http://localhost:5000
-VITE_APP_NAME=SupportPro
-```
-
-### Docker Deployment
-
-```bash
-docker compose up --build -d
-```
-
-- **Frontend:** `http://localhost:3000`
-- **Backend Health:** `http://localhost:5000/api/v1/health`
-- **Swagger UI:** `http://localhost:5000/api-docs`
+- GitHub: [@Aritra2003-s](https://github.com/Aritra2003-s)
 
 ---
 
-## Default Accounts (After Seeding)
+## 📄 License
 
-| Role | Email | Password |
-|---|---|---|
-| `ADMIN` | `admin@supportpro.com` | `Admin@123` |
-| `AGENT` | `agent1@supportpro.com` | `Agent@123` |
-| `AGENT` | `agent2@supportpro.com` | `Agent@123` |
-| `CUSTOMER` | `customer1@supportpro.com` | `Customer@123` |
-| `CUSTOMER` | `customer2@supportpro.com` | `Customer@123` |
+This project is currently available for educational and portfolio purposes. Add a `LICENSE` file to the repository if you intend to distribute it under a specific open-source license.
 
 ---
 
-## API Documentation & Integrations
-
-- **Swagger UI:** `http://localhost:5000/api-docs`
-- **OpenAPI 3.0 JSON:** `http://localhost:5000/api-docs.json`
-- **Health Check:** `GET /health` or `GET /api/v1/health`
-- **Primary Route Groups (`/api/v1`):**
-  - `/auth` — Registration, login, refresh token, password reset
-  - `/tickets` — CRUD, status transitions, assignment, bulk actions, activity timeline, CSAT
-  - `/comments` — Public replies and staff-only internal notes
-  - `/users` — Customer & agent management, availability, workload & performance
-  - `/categories`, `/knowledge-articles`, `/canned-responses`, `/settings`
-  - `/workflows` — Automated workflow rules & logs
-  - `/analytics` — Role dashboards, 8-dimension advanced analytics (`/advanced`)
-  - `/reports` — Report generation (`/:type`) and CSV/PDF export (`/:type/export`)
-  - `/ai` — Ticket triage, reply suggestions, duplicate detection, chatbot, AI insights
-  - `/webhooks` — Webhook registration, test delivery, logs, retries, HMAC signature verification
-  - `/api-keys` — External REST API key lifecycle (`X-API-Key` header support)
-  - `/notifications`, `/upload`
-
----
-
-## Testing & Build
-
-Run backend smoke tests:
-
-```bash
-cd backend
-npm test
-```
-
-Build the frontend for production:
-
-```bash
-cd frontend
-npm run build
-```
-=======
-# SupportPro
->>>>>>> 3acec946fa61ee21a1d383e9f1342f46755dfe4b
+<p align="center">
+  <strong>SupportPro – Smarter Support. Happier Customers.</strong>
+  <br/>
+  Built with ❤️ using the MERN Stack.
+</p>
