@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SupportPro — Enterprise AI-Powered Support Ticket Management System
 
 SupportPro is a full-stack MERN enterprise customer support and ticketing platform featuring role-based portals (Admin, Support Agent, and Customer), real-time Socket.IO messaging, configurable SLA & workflow automation, OpenAI-powered ticket triage and assistance, advanced 8-dimension analytics with CSV/PDF reporting, HMAC-signed webhooks with retries, scoped API keys, and interactive Swagger/OpenAPI documentation.
@@ -256,3 +257,6 @@ Build the frontend for production:
 cd frontend
 npm run build
 ```
+=======
+# SupportPro
+>>>>>>> 3acec946fa61ee21a1d383e9f1342f46755dfe4b
