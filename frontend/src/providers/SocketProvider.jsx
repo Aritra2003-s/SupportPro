@@ -38,7 +38,8 @@ export function SocketProvider({ children }) {
     }
 
     const socketUrl =
-      import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
+      import.meta.env.VITE_SOCKET_URL ||
+      (import.meta.env.DEV ? 'http://localhost:5000' : undefined);
 
     const newSocket = io(socketUrl, {
       auth: { token },

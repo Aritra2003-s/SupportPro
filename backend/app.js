@@ -19,6 +19,9 @@ const routes = require('./src/routes');
 
 const app = express();
 
+// Trust Nginx / reverse proxy headers (X-Forwarded-For, X-Forwarded-Proto)
+app.set('trust proxy', 1);
+
 // --------------- Security & Parsing Middleware ---------------
 
 // 1. Set security HTTP headers
